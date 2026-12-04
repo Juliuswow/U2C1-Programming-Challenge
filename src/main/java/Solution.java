@@ -1,7 +1,7 @@
 public class Solution {
     public static void main(String[] args) {
     Solution s = new Solution();          // should print 4
-    System.out.print(s.rightTriangle(3, "*"));          // should print a triangle
+    s.everyOtherChar("ab cd");      // should print a triangle
 }
     /**
      * DO NOT MODIFY THE METHOD NAME OR THE PARAMETERS
@@ -11,50 +11,50 @@ public class Solution {
     public Solution() {}
 
     public String everyOtherChar(String str) {
-        int i;
-        String allotherstrings="";
-        for(i=0;i < str.length(); i +=2){
-            String currentstring=str.substring(i,i+1);
-            allotherstrings += currentstring;
-
+        String allotherstrings = "";
+        for (int i = 0; i < str.length(); i += 2) {
+            String currentstring = str.substring(i, i + 1);
+            if (currentstring != " ") {
+                allotherstrings += currentstring;
+            }
         }
         return allotherstrings;
-    
     }
 
+        
+        
+
     public int halvingSteps(int num) {
-        int count=1;
-        int number=num;
-        while (num >=1){
-            number=num/2;
+        int steps=0;
+        while (num >1){
+            num=num/2;
+            steps++;
 
 
         }
-        return count;
+        return steps;
     }
 
     public double factorial(int num) {
-        int x=num;
-        double result=0;
-        while (x >=1){
-         result += num*(num-1);
-                num--;
+        double result=1.0;
+        for(int i=2;i<=num;i++){
 
+            result *=i;
 
         }
         return result;
     }
 
     public String rightTriangle(int rows, String symbol) {
+        String result = "";
         int i;
         int j;
-        for (i=0;i<rows;i++){
-            for(j=0;j<rows;j++){
-                System.out.print("*");
+        for (i = 0; i < rows; i++) {
+            for (j = 0; j < i; j++) {
+                result += symbol;
             }
-            System.out.println("");
+            System.out.println();
         }
-        return "";
+        return result;
     }
-
 }
