@@ -1,7 +1,7 @@
 public class Solution {
     public static void main(String[] args) {
     Solution s = new Solution();          // should print 4
-    s.everyOtherChar("ab cd");      // should print a triangle
+    s.rightTriangle(3, "*");
 }
     /**
      * DO NOT MODIFY THE METHOD NAME OR THE PARAMETERS
@@ -13,9 +13,9 @@ public class Solution {
     public String everyOtherChar(String str) {
         String allotherstrings = "";
         for (int i = 0; i < str.length(); i += 2) {
-            String currentstring = str.substring(i, i + 1);
-            if (currentstring != " ") {
-                allotherstrings += currentstring;
+            char currentString = str.charAt(i);
+            if (currentString != ' ') {
+                allotherstrings += currentString;
             }
         }
         return allotherstrings;
@@ -49,11 +49,11 @@ public class Solution {
         String result = "";
         int i;
         int j;
-        for (i = 0; i < rows; i++) {
+        for (i = 1; i <= rows; i++) {
             for (j = 0; j < i; j++) {
                 result += symbol;
             }
-            System.out.println();
+            result +="\n";
         }
         return result;
     }
